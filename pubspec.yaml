@@ -1,0 +1,123 @@
+# =============================================================================
+# Package Metadata
+# =============================================================================
+
+# Unique package identifier used by the Dart and Flutter package managers.
+# Must follow Dart package naming conventions (lowercase_with_underscores).
+name: msbx
+
+# Brief description of the package and its intended functionality.
+# Displayed in package registries and development tools.
+description: "A new Flutter package project."
+
+# Prevents publishing the package to the public pub.dev registry.
+# Appropriate for private packages, internal libraries, and local development.
+publish_to: "none"
+
+# Package version following Semantic Versioning (SemVer).
+# Format: MAJOR.MINOR.PATCH
+# - MAJOR: Introduces incompatible API changes.
+# - MINOR: Adds backward-compatible functionality.
+# - PATCH: Includes backward-compatible bug fixes.
+version: 0.1.0
+
+# URL of the package's official website or project homepage.
+# Typically points to the project's documentation or source repository.
+homepage:
+
+# =============================================================================
+# SDK Constraints
+# =============================================================================
+
+# Defines the supported Dart and Flutter SDK versions.
+# Dependency resolution requires the installed SDKs to satisfy these constraints.
+environment:
+  # Minimum supported Dart SDK version and compatible future releases.
+  # The caret constraint allows versions >=3.13.4 and <4.0.0.
+  sdk: ^3.13.4
+
+  # Minimum required Flutter SDK version.
+  # No explicit upper bound is defined.
+  flutter: ">=1.17.0"
+
+# =============================================================================
+# Runtime Dependencies
+# =============================================================================
+
+# Packages required to compile and execute the Flutter package.
+# Version constraints determine which compatible releases may be resolved.
+dependencies:
+  # ---------------------------------------------------------------------------
+  # Flutter SDK
+  # ---------------------------------------------------------------------------
+
+  # Core Flutter framework providing widgets, rendering, animation,
+  # navigation, and other foundational application APIs.
+  # Resolved from the locally installed Flutter SDK.
+  flutter:
+    sdk: flutter
+
+  # ---------------------------------------------------------------------------
+  # UI & Design System
+  # ---------------------------------------------------------------------------
+
+  # Provides additional Material Design components and UI utilities.
+  # Extends the available Material-based interface functionality.
+  material_ui: ^1.7.0
+
+  # Provides additional Cupertino-style components and UI utilities.
+  # Supports the development of interfaces following iOS design conventions.
+  cupertino_ui: ^1.1.3
+
+  # ---------------------------------------------------------------------------
+  # Environment Configuration
+  # ---------------------------------------------------------------------------
+
+  # Loads key-value configuration from .env files at runtime.
+  # Supports environment-dependent settings without hardcoding values.
+  #
+  # Environment files must be explicitly configured as Flutter assets
+  # when loaded through the Flutter asset bundle.
+  #
+  # Note: Bundled environment variables are not secure storage.
+  # Sensitive credentials and private secrets must not be embedded.
+  flutter_dotenv: ^6.0.1
+
+# =============================================================================
+# Development Dependencies
+# =============================================================================
+
+# Packages required exclusively for development, testing, and static analysis.
+# These dependencies are not exposed as transitive runtime dependencies.
+dev_dependencies:
+  # ---------------------------------------------------------------------------
+  # Testing
+  # ---------------------------------------------------------------------------
+
+  # Official Flutter testing framework.
+  # Provides APIs for unit tests, widget tests, assertions, and test utilities.
+  # Resolved from the locally installed Flutter SDK.
+  flutter_test:
+    sdk: flutter
+
+  # ---------------------------------------------------------------------------
+  # Static Analysis & Linting
+  # ---------------------------------------------------------------------------
+
+  # Provides the recommended lint rules maintained for Flutter projects.
+  # Helps enforce consistent coding conventions and identify potential issues.
+  #
+  # Rules are typically enabled through the project's analysis_options.yaml.
+  flutter_lints: ^6.0.0
+
+# =============================================================================
+# Flutter Configuration
+# =============================================================================
+
+# Flutter-specific package configuration.
+# Controls framework features and declares bundled resources when applicable.
+flutter:
+  # Disables automatic inclusion of the Material Icons font.
+  # Material widgets remain available through the Flutter SDK.
+  # Material icons must be provided separately if required.
+  uses-material-design: false
