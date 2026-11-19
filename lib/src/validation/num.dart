@@ -90,6 +90,8 @@ extension NumRules on Validator<num> {
   ///
   /// Null values and numbers without a decimal point in their string
   /// representation are considered valid.
+  /// Counts characters after the decimal point in `toString()`; scientific
+  /// notation and floating-point representation are not normalized.
   ///
   /// Defaults to `'The value must have at most $decimals decimal places.'`.
   Validator<num> maxDecimals(int decimals, [String? message]) {

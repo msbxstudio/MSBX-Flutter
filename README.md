@@ -1,70 +1,381 @@
-<!--
-This README describes the package. If you publish this package to pub.dev,
-this README's contents appear on the landing page for your package.
+# MSBX
 
-For information about how to write a good package README, see the guide for
-[writing package pages](https://dart.dev/tools/pub/writing-package-pages).
+Paquete privado de utilidades compartidas para aplicaciones Flutter. Reúne
+configuración, contratos, excepciones, extensiones, helpers de interfaz,
+ciclo de vida de servicios y validación de datos.
 
-For general information about developing packages, see the Dart guide for
-[creating packages](https://dart.dev/guides/libraries/create-packages)
-and the Flutter guide for
-[developing packages and plugins](https://flutter.dev/to/develop-packages).
--->
+La versión declarada es `0.1.0` y `publish_to: none` deshabilita la publicación
+en pub.dev. Es un **paquete**, sin aplicación ejecutable, gestor de estado
+global ni implementación de servicios de negocio.
 
-TODO: Put a short description of the package here that helps potential users
-know whether this package might be useful for them.
+## Instalación
 
-## Features
+Se requiere Dart `^3.13.4` y un SDK de Flutter compatible. El manifiesto declara
+Flutter `>=1.17.0`, pero ese límite no representa un mínimo comprobado: el código
+y las dependencias usan APIs recientes. No implica soporte efectivo para 1.17.
 
-TODO: List what your package can do. Maybe include images, gifs, or videos.
+Para consumirlo desde un repositorio vecino:
 
-## Getting started
-
-TODO: List prerequisites and provide or point to information on how to
-start using the package.
-
-## Usage
-
-TODO: Include short and useful examples for package users. Add longer examples
-to `/example` folder.
-
-```dart
-const like = 'sample';
+```yaml
+dependencies:
+  flutter:
+    sdk: flutter
+  msbx:
+    path: ../MSBX
 ```
 
-## Additional information
+Ejecuta `flutter pub get` en la aplicación consumidora. Importa la API pública:
 
-TODO: Tell users more about the package: where to find more information, how to
-contribute to the package, how to file issues, what response they can expect
-from the package authors, and more.
+```dart
+import 'package:msbx/msbx.dart';
+```
 
-## Source organization
+No importes `package:msbx/src/...` desde otro paquete: son rutas internas.
+Las dependencias de ejecución son `flutter`, `material_ui`, `cupertino_ui` y
+`flutter_dotenv`. Los helpers de presentación usan los tipos y temas de
+`material_ui` y `cupertino_ui`; MSBX no reexporta esas bibliotecas. Si una
+aplicación las importa directamente, debe declararlas en su propio manifiesto.
+No mezcles sus tipos Material/Cupertino con los del SDK suponiendo equivalencia.
 
-Import the public API through `package:msbx/msbx.dart`.
+MSBX tiene `uses-material-design: false`. Para componentes que requieren
+Material Icons, como el cierre de `showSnackbar`, configura la fuente en la
+aplicación consumidora; normalmente con `uses-material-design: true`.
 
-Source files use descriptive `snake_case` names without category suffixes:
-the directory identifies the role, and the filename identifies the content.
-Public class, extension, and function names retain their existing names.
+## Estructura y arquitectura
 
-| Directory | Responsibility | Example files |
-| --- | --- | --- |
-| `lib/src/config` | Environment configuration and layout thresholds | `env.dart`, `breakpoints.dart` |
-| `lib/src/contracts` | Reusable interface contracts | `copyable.dart` |
-| `lib/src/exceptions` | Application exception types | `auth.dart`, `request_timeout.dart` |
-| `lib/src/extensions` | General extensions on existing types | `build_context.dart`, `date_time.dart` |
-| `lib/src/helpers` | Flutter presentation, layout, and navigation helpers | `layout.dart`, `navigation.dart` |
-| `lib/src/services` | Application service lifecycle | `app.dart` |
-| `lib/src/utils` | General casting, debugging, and asynchronous utilities | `cast.dart`, `debugger.dart`, `future.dart` |
-| `lib/src/validation` | Validator and domain-specific validation rules | `validator.dart`, `string.dart`, `common.dart` |
+La organización es por responsabilidad técnica. Es adecuada para un paquete
+pequeño de utilidades transversales: cada archivo contiene un concepto o un
+grupo relacionado, y `lib/msbx.dart` expone la API mediante exports explícitos.
+No hay capas de dominio, datos y presentación de una aplicación.
 
-Validation extensions stay with their validator because they belong to that
-domain. Screen sizing and responsive selection share `layout.dart`;
-theme selection lives in `theme.dart`. Responsive helpers use the
-thresholds defined by `Breakpoints` in `config/breakpoints.dart`.
+```text
+lib/
+  msbx.dart                  # Entrada pública; exports y documentación
+  src/
+    config/                  # Entorno y umbrales de layout
+    contracts/               # Interfaces reutilizables
+    exceptions/              # Jerarquía de errores de aplicación
+    extensions/              # Extensiones sobre tipos existentes
+    helpers/                 # Funciones de presentación y navegación
+    services/                # Ciclo de vida de servicios
+    utils/                   # Casting, depuración y asincronía
+    validation/              # Motor de validación y reglas por tipo
+test/
+  msbx_test.dart             # Test de plantilla sin comprobaciones funcionales
+```
 
-Keep meaningful compound names such as `request_timeout.dart` and
-`duplicate_entry.dart`. Test files retain the `_test.dart` suffix required by
-the test runner.
+| Directorio | API y responsabilidad |
+| --- | --- |
+| `config` | `Env` accede a configuración; `Breakpoints` define anchos de 600, 1024 y 1440 píxeles lógicos. |
+| `contracts` | `Copyable<T>`, `Disposable`, `Initializable` y `Refreshable` expresan capacidades sin implementación. |
+| `exceptions` | `AppException` define `message` y `code`; las excepciones concretas clasifican fallos. |
+| `extensions` | `BuildContextExtensions`, `DateTimeExtensions`, `IterableExtensions`, `StateExtensions` y `WidgetExtensions`. |
+| `helpers` | `scaledSize`, `responsive`, `themed`, `pageOf`, modales y snackbars. |
+| `services` | `AppService<T>` controla creación, inicialización, acceso protegido y liberación. |
+| `utils` | `cast`, `tryCast`, `withTimeout` y `Debugger`. |
+| `validation` | `ValidationRule<T>`, `Validator<T>` y extensiones `CommonRules`, `BoolRules`, `ListRules`, `NumRules` y `StringRules`. |
 
-Imports through `package:msbx/msbx.dart` retain the existing symbol names.
-Direct imports from `lib/src` must use the reorganized file paths.
+Los archivos usan `snake_case` sin repetir la categoría en el nombre:
+`contracts/copyable.dart`, `services/app.dart`, `helpers/layout.dart`.
+Conservan nombres compuestos con significado, como `request_timeout.dart`,
+`duplicate_entry.dart` y `build_context.dart`. Los tests usan `_test.dart`.
+
+Las reglas de validación permanecen junto a `Validator`, aunque sean
+extensiones. Sizing y responsive comparten `helpers/layout.dart`; la selección
+por tema está en `helpers/theme.dart`.
+
+Las dependencias internas son directas y relativas: reglas → `validator.dart`,
+excepciones concretas → `app.dart`, layout → `config/breakpoints.dart`,
+modales → `snackbar.dart`. La implementación no importa la fachada pública.
+
+Contratos, excepciones, validación, fechas, casting, timeouts y breakpoints no
+dependen de Flutter en su implementación. `AppService` y `Debugger` usan
+`flutter/foundation.dart`; `Env` añade `flutter_dotenv`. Las extensiones de UI
+y los helpers dependen de las bibliotecas visuales. Esta separación no
+convierte al paquete completo en una dependencia para Dart sin Flutter.
+
+## Imports por categoría: evaluación
+
+**Son una buena evolución opcional**, especialmente para expresar que un
+archivo consumidor solo depende de contratos o validación. La estructura
+actual ofrece grupos coherentes para hacerlo. Dart permite una biblioteca
+principal y otras entradas públicas en la raíz de `lib`
+([organización oficial de paquetes](https://dart.dev/tools/pub/create-packages)).
+
+Actualmente **solo existe `package:msbx/msbx.dart`**. Una futura entrada
+`lib/contracts.dart` podría reexportar las cuatro interfaces de `src/contracts/`;
+entonces se podría importar `package:msbx/contracts.dart`. La recomendación es
+añadir esas fachadas cuando se soliciten, conservando `msbx.dart` como entrada
+agregada compatible.
+
+Ventajas: dependencias más explícitas en cada archivo consumidor, menos
+símbolos y extensiones en su ámbito y acceso independiente de las rutas
+internas. Coste: mantener y verificar más superficies públicas. Cada fachada
+debe exponer un conjunto coherente; la de validación incluiría motor y reglas.
+
+No hace falta una fachada por archivo ni mover implementaciones a la raíz.
+Tampoco añadir todas las categorías solo por simetría. Si se incorporan,
+`msbx.dart` puede reexportarlas para evitar inventarios de exports duplicados.
+
+El motivo principal es claridad, no una reducción garantizada del binario.
+Flutter elimina código Dart no utilizado mediante tree shaking en
+compilaciones optimizadas
+([documentación de tamaño de aplicaciones](https://docs.flutter.dev/tools/devtools/app-size)).
+Una fachada tampoco elimina dependencias del manifiesto ni garantiza soporte
+web: eso depende de las bibliotecas que alcance.
+
+## Uso
+
+### Validación
+
+```dart
+import 'package:msbx/msbx.dart';
+
+void main() {
+  final email = Validator<String>()
+      .required('El correo es obligatorio.')
+      .email('El formato del correo no es válido.');
+  final quantity = Validator<num>()
+      .required('La cantidad es obligatoria.')
+      .integerOnly()
+      .between(1, 100);
+
+  print(email.validate('')); // El correo es obligatorio.
+  print(quantity.validate(10)); // null: válido.
+}
+```
+
+`validate` puede usarse como callback `validator` de un campo de formulario
+del tipo correspondiente. Las reglas se agregan a la misma instancia y se
+evalúan en orden; devuelve el primer mensaje no vacío. Los mensajes vacíos o
+de solo espacios se ignoran; los demás se devuelven sin recortar. Las
+excepciones de una regla se propagan.
+
+| Grupo | Reglas |
+| --- | --- |
+| Comunes | `required` rechaza `null`, strings vacíos o de solo espacios, e iterables/mapas vacíos. |
+| Booleanos | `mustBeTrue`, `mustBeFalse`; ambas rechazan `null`. |
+| Listas | `minLength`, `maxLength`, `lengthEquals`; aceptan `null`. |
+| Números | `nonNegative`, `greaterThan`, `greaterOrEqual`, `lessThan`, `lessOrEqual`, `between` inclusivo, `maxDecimals`, `integerOnly`; aceptan `null`. |
+| Strings | `minLength`, `maxLength`, `email`, `matches`, `shouldContain`, `shouldNotContain`. |
+
+En strings, longitud y contenido aceptan `null`; `email` lo rechaza, y `matches`
+lo compara con el string devuelto por su callback en cada validación. Combina
+`required` con reglas que permitan valores ausentes. Los mensajes por defecto
+están en inglés y pueden personalizarse por regla.
+
+### Servicios
+
+```dart
+import 'package:flutter/foundation.dart';
+import 'package:msbx/msbx.dart';
+
+class CounterService extends AppService<ValueNotifier<int>> {
+  CounterService() : super.lazy(() => ValueNotifier<int>(0));
+
+  int get value => service.value;
+
+  void increment() => service.value++;
+
+  @override
+  void onDispose(ValueNotifier<int> instance) => instance.dispose();
+}
+
+Future<void> main() async {
+  final counter = CounterService();
+  await counter.initialize();
+  counter.increment();
+  print(counter.value); // 1
+  await counter.dispose();
+}
+```
+
+`AppService.eager` recibe una instancia; `AppService.lazy` ejecuta su factory
+durante `initialize`. En ambos casos hay que esperar la inicialización antes
+de usar el getter protegido `service`. `onInitialize` y `onDispose` admiten
+trabajo síncrono o asíncrono.
+
+Las llamadas concurrentes a `initialize` comparten una operación. Un fallo
+provoca limpieza y disposición permanente, preservando el error original.
+`dispose` marca el servicio como dispuesto, espera la inicialización pendiente
+y libera la instancia una vez. Sus errores de limpieza se propagan; otra
+llamada no reintenta el hook. No se puede reinicializar un servicio dispuesto.
+`AppService` no declara `implements Initializable` ni `implements Disposable`;
+no hay que asumir esa relación nominal.
+
+### Layout y widgets
+
+En un archivo que importa `material_ui` y MSBX:
+
+```dart
+Widget buildContent(BuildContext context) {
+  final spacing = responsive<double>(context, sm: 12, md: 16, lg: 24, xl: 32);
+  final color = themed(context, light: Colors.black, dark: Colors.white);
+
+  return Text('MSBX', style: TextStyle(color: color))
+      .padded(EdgeInsets.all(spacing))
+      .centered();
+}
+```
+
+`responsive` usa ancho de `MediaQuery`, no restricciones del padre:
+`sm` para menos de 600, `md` desde 600, `lg` desde 1024 y `xl` desde 1440.
+Los valores omitidos heredan el definido más cercano hacia abajo. `scaledSize`
+multiplica el lado más corto por una escala, `0.35` por defecto; `themed`
+selecciona según el brillo del tema de `material_ui`.
+
+`WidgetExtensions` ofrece `dismissKeyboard`, `expand`, `sized`, `centered`,
+`padded`, `aligned` y `constrained`. Los wrappers conservan los requisitos
+normales de Flutter; `expand` necesita un ancestro `Flex`.
+`BuildContextExtensions` ofrece `theme`, `media`, `view` y `messenger`.
+`safeSetState` ejecuta su callback síncrono solo mientras el estado está montado.
+
+`IterableExtensions<T extends Widget>` construye nuevas listas con `divide`,
+`around`, `addToStart` y `addToEnd`. `around` agrega el widget dos veces a una
+lista vacía. Consulta la limitación de `divide` más abajo.
+
+### Entorno
+
+```dart
+import 'package:flutter/widgets.dart';
+import 'package:msbx/msbx.dart';
+
+final class AppEnv extends Env {
+  String get apiUrl => get('API_URL', defaultValue: 'http://localhost:8080');
+}
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Env.ensureInitialized(fileName: '.env');
+  final env = AppEnv();
+  print(env.apiUrl);
+  // Iniciar aquí la aplicación consumidora.
+}
+```
+
+Declara el archivo en los assets de la **aplicación consumidora**:
+
+```yaml
+flutter:
+  assets:
+    - .env
+```
+
+En plataformas nativas y en web debug/profile, `Env` usa `flutter_dotenv`.
+En web release, `ensureInitialized` omite la carga y `get` intenta leer
+configuración de compilación. Esa ruta tiene una limitación pendiente: no
+debe darse por funcional sin corregirla y comprobarla en release. El fallback
+personalizado solo se aplica a claves ausentes en `.env`, no a valores vacíos.
+Los `.env` incluidos como assets no son almacenamiento de secretos.
+
+### Excepciones, fechas y utilidades
+
+`AppException` implementa `Exception`, tiene `message` y `code`, y su `toString`
+devuelve el mensaje. Los mensajes son diagnósticos; la presentación decide qué
+mostrar al usuario.
+
+| Excepción | Código por defecto |
+| --- | --- |
+| `ArgumentException` | `argument_exception` |
+| `AuthException` | `auth_exception` |
+| `DuplicateEntryException` | `duplicate_entry_exception` |
+| `LaunchException` | `launch_exception` |
+| `NetworkException` | `network_exception` |
+| `NotFoundException` | `not_found_exception` |
+| `RequestTimeoutException` | `request_timeout_exception` |
+| `ServerException` | `server_exception` |
+| `UnimplementException` | `unimplemented_exception` |
+| `UnknownException` | `unknown_exception`, personalizable |
+| `ValidationException` | `validation_exception` |
+
+`ArgumentException` añade guards `throwIfNull`, `throwIfEmpty` y `throwIfFalse`.
+`throwIfEmpty` no recorta espacios. `UnknownException` requiere un argumento
+posicional nullable: `UnknownException(null)` usa el mensaje por defecto.
+El nombre público existente es `UnimplementException`.
+
+`DateTimeExtensions.isToday` compara campos con la fecha local actual, sin
+convertir UTC. `date` construye medianoche local con los campos originales;
+`time` construye una fecha local del 1 de enero del año 0 con la hora original,
+incluidos microsegundos. Ninguno de esos dos getters conserva `isUtc`.
+
+`cast<T>` hace un cast que puede lanzar un error; `tryCast<T>` devuelve `null`
+si el tipo no coincide. `withTimeout` limita la espera a diez segundos por
+defecto y lanza `TimeoutException`; no cancela la operación original ni la
+convierte en `RequestTimeoutException`.
+
+`Debugger` ofrece `log`, `warning`, `error`, `exception`, `value`, `json`,
+`trace`, `ensure` y `time`. Los logs solo se emiten en debug; `ensure` depende
+de las aserciones. `time` ejecuta y mide la acción en todos los modos, conserva
+su resultado síncrono/asíncrono y propaga sus errores.
+
+### Navegación, modales y snackbars
+
+`pageOf<T>` crea páginas Cupertino en iOS y Material en las demás plataformas
+nativas; `transition: false` elimina transiciones. `showModalDialog`,
+`showModalSheet` y `showModalPage` adaptan la presentación a iOS cuando
+`adaptive` está habilitado y devuelven el resultado del cierre.
+
+Los modales usan el navegador raíz. La página Cupertino habilita navegación
+anidada; la Material ocupa el 93 % de la altura de pantalla. `showModalPage`
+elimina primero el snackbar actual, por lo que necesita un `ScaffoldMessenger`
+antes de abrirse. Su parámetro `draggable` controla el arrastre en Cupertino
+y `isDismissible` en Material; no configura `enableDrag` en la rama Material.
+
+`showSnackbar` oculta el snackbar activo y muestra otro con indicador de carga
+y cierre opcionales, durante cuatro segundos por defecto. `hideSnackbar`
+oculta con animación y `removeSnackbar` retira inmediatamente. Las tres
+funciones requieren un `ScaffoldMessenger` de `material_ui` en el contexto.
+
+## Evaluación y pendientes
+
+La base es apropiada para su tamaño: responsabilidades reconocibles, API
+centralizada, contratos pequeños, validación extensible y ciclo de vida
+encapsulado. Antes de añadir capas, conviene reforzar cobertura y corregir
+estos límites concretos:
+
+1. **Configuración web release:** `Env.get` usa `String.fromEnvironment(key)`
+   sin `const` y con clave en tiempo de ejecución. Dart solo garantiza ese
+   constructor en invocaciones constantes
+   ([referencia oficial](https://api.dart.dev/dart-core/String/String.fromEnvironment.html)).
+   Además, esa rama no pasa `defaultValue`; su fallback es `''`.
+2. **Helpers web:** modales y `pageOf` con transiciones consultan
+   `Platform.isIOS` de `dart:io`, incompatible con ejecución en web. En los
+   modales, `adaptive: false` no evita la consulta porque se evalúa primero.
+   Esto no implica que todas las utilidades fallen en web, pero tampoco
+   permite anunciar soporte web integral.
+3. **Separadores filtrados:** `divide` elimina siempre el último elemento
+   generado. Si `filterFn` devuelve `false` para el último índice, se elimina
+   el último widget original. Sin filtro, el comportamiento es el esperado.
+4. **Validación limitada:** `email` restringe el segmento final del dominio
+   a entre dos y cuatro caracteres; la longitud de strings cuenta unidades
+   UTF-16; `maxDecimals` cuenta caracteres después del punto en `toString()`,
+   sin normalizar notación científica ni representación de punto flotante.
+   No equivalen a validadores universales.
+5. **Cobertura:** `test/msbx_test.dart` es un test vacío, sin assertions ni uso
+   de MSBX. Que pase no comprueba el paquete. Priorizar pruebas de concurrencia
+   y fallos de `AppService`, reglas de validación, límites responsive y
+   regresiones de los problemas anteriores.
+6. **Metadatos:** falta determinar y comprobar el mínimo efectivo de Flutter.
+   `LICENSE` sigue siendo un placeholder y `homepage` está vacío. La licencia
+   requiere una decisión del propietario; no se presume ninguna.
+
+Son pendientes observados, no patrones que deban replicarse. Esta revisión
+no modifica comportamiento, firmas ni exports.
+
+## Desarrollo
+
+Lee `AGENTS.md` antes de ampliar el paquete. Mantén comentarios y
+Dartdoc en inglés, siguiendo el código existente, y actualiza ejemplos y
+exports cuando cambie la API.
+
+```sh
+flutter pub get
+dart format --output=none --set-exit-if-changed lib test
+flutter analyze --no-pub
+flutter test --no-pub
+dart doc --output /tmp/msbx-api
+```
+
+El análisis incluye `flutter_lints`. Cada API se documenta junto a su
+declaración con `///`; este README explica cómo combinarlas. El changelog
+registra cambios sin atribuir publicaciones o fechas no confirmadas.

@@ -8,6 +8,9 @@ import 'package:flutter/foundation.dart';
 /// Logging output is restricted to debug mode. Assertion checks follow Dart's
 /// assertion behavior, while execution time measurement is available in all
 /// build modes.
+///
+/// All operations are static. The implicit unnamed constructor adds no state
+/// or configuration, and construction is not required to use the utilities.
 final class Debugger {
   /// Logs [message] with a `[LOG]` prefix in debug mode.
   static void log(String message) {

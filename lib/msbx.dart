@@ -1,5 +1,10 @@
 // ignore_for_file: unnecessary_library_name
 
+/// Shared configuration, contracts, exceptions, extensions, UI helpers,
+/// service lifecycles, utilities, and validation rules for Flutter applications.
+///
+/// Import this library to access the public MSBX API. Implementation files under
+/// `src/` are not supported import paths for consumers.
 library msbx;
 
 // ---------------------------------------------------------------------------

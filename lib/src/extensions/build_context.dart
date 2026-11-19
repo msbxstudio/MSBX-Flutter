@@ -2,6 +2,11 @@ import 'dart:ui';
 
 import 'package:material_ui/material_ui.dart';
 
+/// Provides shortcuts to inherited UI data associated with a [BuildContext].
+///
+/// These getters delegate to the corresponding lookup, preserving its ancestor
+/// requirements and fallback behavior. In particular, [media] and [messenger]
+/// require [MediaQuery] and [ScaffoldMessenger] ancestors, respectively.
 extension BuildContextExtensions on BuildContext {
   /// The [ThemeData] associated with the current build context.
   ///

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 /// Hides the currently displayed [SnackBar] with an exit animation.
 ///
 /// Does nothing if there is no active [SnackBar].
+/// Requires a [ScaffoldMessenger] ancestor.
 void hideSnackbar(BuildContext context) {
   ScaffoldMessenger.of(context).hideCurrentSnackBar();
 }
@@ -13,6 +14,7 @@ void hideSnackbar(BuildContext context) {
 /// displaying its exit animation.
 ///
 /// Does nothing if there is no active [SnackBar].
+/// Requires a [ScaffoldMessenger] ancestor.
 void removeSnackbar(BuildContext context) {
   ScaffoldMessenger.of(context).removeCurrentSnackBar();
 }
@@ -30,6 +32,9 @@ void removeSnackbar(BuildContext context) {
 ///
 /// The [duration] determines how long the [SnackBar] remains visible,
 /// expressed in seconds.
+/// Requires a [ScaffoldMessenger] ancestor and the `material_ui` theme.
+/// The close button uses [Icons.close]; the consuming app must provide the
+/// Material Icons font because this package does not bundle it automatically.
 ///
 /// Example:
 ///

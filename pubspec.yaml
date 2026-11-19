@@ -8,7 +8,7 @@ name: msbx
 
 # Brief description of the package and its intended functionality.
 # Displayed in package registries and development tools.
-description: "A new Flutter package project."
+description: "Shared Flutter utilities for validation, service lifecycles, configuration, and adaptive UI."
 
 # Prevents publishing the package to the public pub.dev registry.
 # Appropriate for private packages, internal libraries, and local development.

@@ -47,6 +47,9 @@ final class _NoTransitionPage<T> extends Page<T> {
 /// page implementation or disable transitions entirely. Defaults to `true`.
 ///
 /// Returns a [Page] configured with the selected transition behavior.
+///
+/// Platform detection uses `dart:io` and is unsupported on web when [transition]
+/// is true. With transitions disabled, no platform lookup is performed.
 Page<T> pageOf<T>(Widget child, {bool transition = true}) {
   return transition
       ? Platform.isIOS

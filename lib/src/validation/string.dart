@@ -4,6 +4,9 @@ import 'validator.dart';
 extension StringRules on Validator<String> {
   /// Adds a rule that requires at least [min] characters.
   ///
+  /// Length is measured in UTF-16 code units using [String.length], rather than
+  /// user-perceived characters. The input is not trimmed.
+  ///
   /// Null values are considered valid.
   ///
   /// Defaults to `'At least $min characters are required.'`.
@@ -16,6 +19,8 @@ extension StringRules on Validator<String> {
   }
 
   /// Adds a rule that allows at most [max] characters.
+  ///
+  /// Length is measured in UTF-16 code units using [String.length].
   ///
   /// Null values are considered valid.
   ///
@@ -31,6 +36,9 @@ extension StringRules on Validator<String> {
   /// Adds a rule that requires a valid email address format.
   ///
   /// Null and empty values are considered invalid.
+  /// Uses a simple regular expression with a two-to-four-character final domain
+  /// segment. This is a format check, not a complete email-address validator.
+  /// Non-empty input is matched without trimming.
   ///
   /// Defaults to `'Please enter a valid email address.'`.
   Validator<String> email([
@@ -60,7 +68,7 @@ extension StringRules on Validator<String> {
   ///
   /// The comparison is case-sensitive. Null values are considered valid.
   ///
-  /// Defaults to `'The value must contain "$substring".'`.
+  /// Defaults to `'The value must contain "$pattern".'`.
   Validator<String> shouldContain(Pattern pattern, [String? message]) {
     return addRule(
       (v) => (v != null && !v.contains(pattern))
@@ -73,7 +81,7 @@ extension StringRules on Validator<String> {
   ///
   /// The comparison is case-sensitive. Null values are considered valid.
   ///
-  /// Defaults to `'The value must not contain "$substring".'`.
+  /// Defaults to `'The value must not contain "$pattern".'`.
   Validator<String> shouldNotContain(Pattern pattern, [String? message]) {
     return addRule(
       (v) => (v != null && v.contains(pattern))

@@ -1,3 +1,12 @@
-## 0.0.1
+# Changelog
 
-* TODO: Describe initial release.
+## Unreleased
+
+- Documented the existing configuration, contracts, exceptions, extensions,
+  presentation helpers, service lifecycle, utilities, and validation APIs.
+- Replaced the template README with installation instructions, usage examples,
+  architecture guidance, an assessment of category imports, and known limits.
+- Added repository instructions in `AGENTS.md` to preserve existing conventions.
+- Clarified Dartdoc for public extensions, platform requirements, environment
+  lookup, validation behavior, and lifecycle and timeout semantics.
+- Updated the package description without changing its version or public API.

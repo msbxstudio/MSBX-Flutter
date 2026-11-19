@@ -19,6 +19,10 @@ import 'snackbar.dart';
 ///
 /// Returns a future that completes with the value passed to the navigator
 /// when the dialog is dismissed.
+///
+/// Requires a navigator and the inherited UI configuration used by the selected
+/// presentation. Uses `dart:io` platform detection, which is unsupported on web,
+/// including when [adaptive] is false because the platform check runs first.
 Future<T?> showModalDialog<T>(
   BuildContext context, {
   required Widget Function(BuildContext context) builder,
@@ -62,6 +66,9 @@ Future<T?> showModalDialog<T>(
 ///
 /// Returns a future that completes with the value passed to the navigator
 /// when the modal is dismissed.
+///
+/// Uses `dart:io` platform detection, which is unsupported on web even when
+/// [adaptive] is false. The iOS container also reads [Theme.of] from [context].
 Future<T?> showModalSheet<T>(
   BuildContext context, {
   required Widget Function(BuildContext) builder,
@@ -126,6 +133,10 @@ Future<T?> showModalSheet<T>(
 ///
 /// Returns a future that completes with the value passed to the navigator
 /// when the modal page is dismissed.
+///
+/// Requires a [ScaffoldMessenger] ancestor for the initial snackbar removal.
+/// Uses `dart:io` platform detection, which is unsupported on web even when
+/// [adaptive] is false.
 Future<T?> showModalPage<T>(
   BuildContext context, {
   required Widget Function(BuildContext) builder,

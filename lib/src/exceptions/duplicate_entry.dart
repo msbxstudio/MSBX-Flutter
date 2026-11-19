@@ -5,6 +5,6 @@ import 'app.dart';
 /// This exception is useful when a uniqueness constraint or equivalent
 /// business rule prevents the operation from being completed.
 final class DuplicateEntryException extends AppException {
-  /// Creates an [DuplicateEntryException] with the given message.
+  /// Creates a [DuplicateEntryException] with the given message.
   const new(super.message) : super(code: 'duplicate_entry_exception');
 }

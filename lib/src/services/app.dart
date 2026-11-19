@@ -10,6 +10,8 @@ import 'package:flutter/foundation.dart';
 /// Once disposed, a service cannot be initialized again.
 abstract class AppService<T extends Object> {
   /// Creates a service using an existing [instance].
+  ///
+  /// [initialize] must still complete before [service] can be accessed.
   AppService.eager(T instance) : _instance = instance, _factory = null;
 
   /// Creates a service using a deferred [factory].
@@ -96,6 +98,8 @@ abstract class AppService<T extends Object> {
   ///
   /// Waits for any pending initialization before cleanup.
   /// Concurrent calls share the same disposal operation.
+  /// Errors from [onDispose] propagate to the caller. The instance is cleared
+  /// before the hook runs, and subsequent disposal calls do not retry cleanup.
   @nonVirtual
   Future<void> dispose() {
     return _disposal ??= _dispose();

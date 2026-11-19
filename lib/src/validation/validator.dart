@@ -7,6 +7,11 @@ typedef ValidationRule<T> = String? Function(T? value);
 ///
 /// Rules are evaluated in insertion order. Validation stops at the first
 /// non-empty error message, or succeeds if no rule reports an error.
+///
+/// Adding rules mutates this validator. Reusing it retains previously added
+/// rules, and exceptions thrown by a rule propagate to the caller.
+/// The implicit unnamed constructor creates an empty validator, which accepts
+/// any value, including `null`, until rules are added.
 final class Validator<T> {
   final List<ValidationRule<T>> _rules = [];
 
