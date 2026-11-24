@@ -2,7 +2,6 @@
 library;
 
 export 'src/exceptions/app.dart';
-export 'src/exceptions/argument.dart';
 export 'src/exceptions/auth.dart';
 export 'src/exceptions/duplicate_entry.dart';
 export 'src/exceptions/launch.dart';
