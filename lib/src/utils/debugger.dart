@@ -75,17 +75,6 @@ final class Debugger {
     Debugger.log('${message ?? ''}\n${StackTrace.current}');
   }
 
-  /// Asserts that [condition] is true.
-  ///
-  /// Throws an [AssertionError] with the optional [message] when assertions
-  /// are enabled and [condition] is false.
-  ///
-  /// Defaults to `'Assertion failed'` when [message] is null.
-  /// Has no effect when assertions are disabled.
-  static void ensure(bool condition, [String? message]) {
-    assert(condition, message ?? 'Assertion failed');
-  }
-
   /// Measures the execution time of a synchronous or asynchronous [action].
   ///
   /// Returns the result of [action], preserving its synchronous or

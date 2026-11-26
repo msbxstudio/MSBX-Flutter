@@ -1,11 +1,12 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
-final class ModalToolbar extends StatelessWidget {
+final class ModalToolbar extends StatelessWidget
+    implements PreferredSizeWidget {
   /// ...
   const ModalToolbar({
     super.key,
-    required this.title,
+    this.title,
     this.leading,
     this.trailing,
     this.padding,
@@ -13,8 +14,11 @@ final class ModalToolbar extends StatelessWidget {
     this.spacing = 12.0,
   });
 
+  @override
+  Size get preferredSize => Size.fromHeight(height);
+
   /// ...
-  final Widget title;
+  final Widget? title;
 
   final Widget? leading;
 
@@ -30,28 +34,22 @@ final class ModalToolbar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: padding ?? EdgeInsets.zero,
+      child: NavigationToolbar(
+        centerMiddle: false,
 
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        spacing: spacing,
+        leading: leading,
+        trailing: trailing,
 
-        children: [
-          ?leading,
+        middleSpacing: spacing,
 
-          Expanded(
-            child: Align(
-              alignment: Alignment.center,
-              child: DefaultTextStyle(
+        middle: title != null
+            ? DefaultTextStyle(
                 style:
                     Theme.of(context).textTheme.titleMedium ??
-                    TextStyle(fontSize: 18.0),
-                child: title,
-              ),
-            ),
-          ),
-
-          ?trailing,
-        ],
+                    const TextStyle(fontSize: 18.0),
+                child: title!,
+              )
+            : null,
       ),
     );
   }

@@ -20,44 +20,35 @@ double scaledSize(BuildContext context, {double scale = 0.35}) {
 
 /// Returns a value based on the current screen width.
 ///
-/// Uses [MediaQuery.sizeOf] and mobile-first breakpoints:
-/// - [sm]: Width < 600 (default, required).
-/// - [md]: Width >= 600.
-/// - [lg]: Width >= 1024.
+/// Uses [MediaQuery.sizeOf] and the following breakpoints:
+/// - [sm]: Width < 600.
+/// - [md]: Width >= 600 and < 1024.
+/// - [lg]: Width >= 1024 and < 1440.
 /// - [xl]: Width >= 1440.
 ///
-/// Optional breakpoints inherit the nearest smaller defined value.
-/// The [sm] parameter guarantees a fallback for all screen sizes.
-///
-/// The generic type [T] supports any value type, such as dimensions,
-/// padding, text styles, or widgets.
-///
-/// Example:
-/// ```dart
-/// final fontSize = responsive(
-///   context,
-///   sm: 14.0,
-///   md: 16.0,
-///   lg: 20.0,
-/// );
-/// ```
-///
-/// For responsiveness based on the available parent constraints
-/// rather than the screen width, use [LayoutBuilder].
-T responsive<T>(BuildContext context, {required T sm, T? md, T? lg, T? xl}) {
+/// Returns [fallback] when no value is provided for the
+/// matching breakpoint.
+T responsive<T>(
+  BuildContext context, {
+  required T fallback,
+  T? sm,
+  T? md,
+  T? lg,
+  T? xl,
+}) {
   final width = MediaQuery.sizeOf(context).width;
 
   if (width >= Breakpoints.large) {
-    return xl ?? lg ?? md ?? sm;
+    return xl ?? fallback;
   }
 
   if (width >= Breakpoints.medium) {
-    return lg ?? md ?? sm;
+    return lg ?? fallback;
   }
 
   if (width >= Breakpoints.small) {
-    return md ?? sm;
+    return md ?? fallback;
   }
 
-  return sm;
+  return sm ?? fallback;
 }

@@ -105,7 +105,6 @@ Future<T?> showModalSheet<T>(
           shape: const RoundedRectangleBorder(
             borderRadius: BorderRadius.vertical(top: Radius.circular(24.0)),
           ),
-          // constraints: BoxConstraints(minHeight: height),
           builder: builder,
         );
 }
