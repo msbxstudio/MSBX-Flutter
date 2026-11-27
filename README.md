@@ -333,9 +333,14 @@ su resultado síncrono/asíncrono y propaga sus errores.
 ### Navegación, modales y snackbars
 
 `pageOf<T>` crea páginas Cupertino en iOS y Material en las demás plataformas
-nativas; `transition: false` elimina transiciones. `showModalDialog`,
-`showModalSheet` y `showModalPage` adaptan la presentación a iOS cuando
-`adaptive` está habilitado y devuelven el resultado del cierre.
+nativas; `transition: false` elimina transiciones. `showModalDialog` y
+`showModalPage` adaptan la presentación a iOS cuando `adaptive` está habilitado.
+Los tres helpers de modales devuelven el resultado del cierre.
+
+`showModalSheet` usa `showModalBottomSheet` de Material en todas las plataformas,
+incluido iOS, sin consultar la plataforma. Su parámetro `adaptive` está obsoleto,
+se ignora y debe omitirse en las llamadas. `draggable` controla el arrastre para
+cerrar y la barra personalizada; `dismissible` controla el cierre al tocar fuera.
 
 Los modales usan el navegador raíz. La página Cupertino habilita navegación
 anidada; la Material ocupa el 93 % de la altura de pantalla. `showModalPage`
@@ -360,9 +365,10 @@ estos límites concretos:
    constructor en invocaciones constantes
    ([referencia oficial](https://api.dart.dev/dart-core/String/String.fromEnvironment.html)).
    Además, esa rama no pasa `defaultValue`; su fallback es `''`.
-2. **Helpers web:** modales y `pageOf` con transiciones consultan
-   `Platform.isIOS` de `dart:io`, incompatible con ejecución en web. En los
-   modales, `adaptive: false` no evita la consulta porque se evalúa primero.
+2. **Helpers web:** `showModalDialog`, `showModalPage` y `pageOf` con
+   transiciones consultan `Platform.isIOS` de `dart:io`, incompatible con
+   ejecución en web. En esos dos helpers de modales, `adaptive: false` no evita
+   la consulta porque se evalúa primero. `showModalSheet` no hace esa consulta.
    Esto no implica que todas las utilidades fallen en web, pero tampoco
    permite anunciar soporte web integral.
 3. **Separadores filtrados:** `divide` elimina siempre el último elemento

@@ -121,3 +121,6 @@ flutter:
   # Material widgets remain available through the Flutter SDK.
   # Material icons must be provided separately if required.
   uses-material-design: false
+
+  assets:
+    - assets/images/noise.png

@@ -179,7 +179,22 @@ final class PromptDialog<T> extends StatelessWidget {
             isDefaultAction: isDefault,
             isDestructiveAction: isDestructive,
 
-            child: Text(label),
+            child: Text(
+              label,
+              style: TextStyle(
+                inherit: false,
+                fontFamily: 'CupertinoSystemText',
+                fontSize: 16.8,
+                fontWeight: isDefault ? FontWeight.w600 : FontWeight.w400,
+                textBaseline: TextBaseline.alphabetic,
+                color: CupertinoDynamicColor.resolve(
+                  isDestructive
+                      ? CupertinoColors.systemRed
+                      : theme.colorScheme.onPrimary,
+                  context,
+                ),
+              ),
+            ),
           )
         : TextButton(
             onPressed: () {
@@ -189,8 +204,8 @@ final class PromptDialog<T> extends StatelessWidget {
             style: theme.textButtonTheme.style?.copyWith(
               overlayColor: WidgetStateProperty.all(
                 isDestructive
-                    ? theme.colorScheme.errorContainer
-                    : theme.colorScheme.primaryContainer,
+                    ? theme.colorScheme.errorContainer.withValues(alpha: 0.4)
+                    : theme.colorScheme.primaryContainer.withValues(alpha: 0.4),
               ),
 
               padding: WidgetStateProperty.all(
@@ -201,10 +216,10 @@ final class PromptDialog<T> extends StatelessWidget {
             child: Text(
               label,
               style: theme.textTheme.bodyMedium?.copyWith(
-                fontWeight: FontWeight.normal,
+                fontWeight: isDefault ? FontWeight.w600 : FontWeight.w400,
                 color: isDestructive
                     ? theme.colorScheme.error
-                    : theme.colorScheme.primary,
+                    : theme.colorScheme.onPrimary,
               ),
             ),
           );

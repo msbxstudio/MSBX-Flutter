@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:msbx/widgets.dart';
+
 import 'snackbar.dart';
 
 /// Displays a modal dialog using Material or Cupertino presentation.
@@ -46,67 +48,80 @@ Future<T?> showModalDialog<T>(
         );
 }
 
-/// Displays a modal bottom sheet using Cupertino or Material presentation.
+/// Displays a scroll-controlled Material bottom sheet on all platforms.
 ///
-/// When [adaptive] is enabled on iOS, the sheet is presented using
-/// [showCupertinoModalPopup]. On other platforms, or when adaptive
-/// presentation is disabled, it uses [showModalBottomSheet].
+/// Uses [showModalBottomSheet] with the root navigator. The [builder] receives
+/// the modal route's build context and provides the sheet content, which is
+/// wrapped in an acrylic surface and clipped using [borderRadius].
 ///
-/// The sheet content is provided by [builder], which receives the build
-/// context of the modal route.
+/// The [dismissible] parameter controls dismissal by tapping outside the sheet.
+/// The [draggable] parameter controls vertical drag gestures, including
+/// swipe-to-dismiss, and whether a custom [DragHandle] is displayed.
 ///
-/// The [dismissible] parameter controls whether the modal can be dismissed
-/// by tapping outside its bounds. For the Material implementation, the sheet
-/// is scroll-controlled, uses the root navigator, and clips its content to
-/// rounded top corners.
+/// The deprecated [adaptive] parameter is ignored. Remove it from calls;
+/// the sheet always uses Material presentation, including on iOS.
 ///
-/// The Cupertino implementation delegates the sheet presentation to
-/// [showCupertinoModalPopup] without applying the Material-specific shape
-/// or scroll-control settings.
+/// Reads [Theme.of] from the modal route's context to style the surface and
+/// drag handle. This helper does not perform platform detection.
 ///
 /// Returns a future that completes with the value passed to the navigator
-/// when the modal is dismissed.
-///
-/// Uses `dart:io` platform detection, which is unsupported on web even when
-/// [adaptive] is false. The iOS container also reads [Theme.of] from [context].
+/// when the sheet is dismissed.
 Future<T?> showModalSheet<T>(
   BuildContext context, {
-  required Widget Function(BuildContext) builder,
+  required WidgetBuilder builder,
+  BorderRadiusGeometry? borderRadius,
+  EdgeInsetsGeometry? padding,
+  EdgeInsetsGeometry? margin,
+  BoxConstraints? constraints,
+  BoxBorder? border,
   bool dismissible = true,
-  bool adaptive = true,
+  bool draggable = true,
+  @Deprecated(
+    'This parameter has no effect. '
+    'showModalSheet always uses Material presentation. '
+    'Remove the adaptive argument.',
+  )
+  bool adaptive = false,
 }) {
-  // Use a Cupertino modal popup on iOS when adaptive presentation is enabled.
-  return Platform.isIOS && adaptive
-      ? showCupertinoModalPopup(
-          context: context,
-          barrierDismissible: dismissible,
-          useRootNavigator: true,
-          builder: (c) {
-            return Container(
-              decoration: BoxDecoration(
-                borderRadius: const BorderRadius.vertical(
-                  top: Radius.circular(24.0),
-                ),
-                color: Theme.of(context).colorScheme.onPrimary,
-              ),
-              child: builder.call(c),
-            );
-          },
-        )
-      // Use a Material bottom sheet on other platforms or when adaptation is
-      // disabled.
-      : showModalBottomSheet(
-          context: context,
-          isDismissible: dismissible,
-          isScrollControlled: true,
-          useRootNavigator: true,
-          // Clip the sheet content to its rounded top corners.
-          clipBehavior: Clip.hardEdge,
-          shape: const RoundedRectangleBorder(
-            borderRadius: BorderRadius.vertical(top: Radius.circular(24.0)),
+  Widget sheetBuilder(BuildContext c) {
+    return Container(
+      padding: padding ?? EdgeInsets.zero,
+      margin: margin ?? EdgeInsets.zero,
+
+      color: Colors.transparent,
+      constraints: constraints,
+
+      child: ClipRRect(
+        borderRadius:
+            borderRadius ??
+            const BorderRadius.vertical(top: Radius.circular(24.0)),
+
+        child: Surface.acrylic(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [if (draggable) const DragHandle(), builder.call(c)],
           ),
-          builder: builder,
-        );
+        ),
+      ),
+    );
+  }
+
+  return showModalBottomSheet<T>(
+    context: context,
+    isDismissible: dismissible,
+    enableDrag: draggable,
+
+    backgroundColor: Colors.transparent,
+    barrierColor: Colors.transparent,
+    elevation: 0.0,
+
+    isScrollControlled: true,
+    useRootNavigator: true,
+    showDragHandle: false,
+
+    builder: sheetBuilder,
+  );
 }
 
 /// Displays a modal page using a native-style Cupertino sheet or a
