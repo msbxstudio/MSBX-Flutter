@@ -31,8 +31,12 @@ extension WidgetExtensions on Widget {
   }
 
   /// Wraps this widget in a [Center].
-  Widget centered() {
-    return Center(child: this);
+  Widget centered({double? widthFactor, double? heightFactor}) {
+    return Center(
+      widthFactor: widthFactor,
+      heightFactor: heightFactor,
+      child: this,
+    );
   }
 
   /// Wraps this widget in [Padding] using [margin] as the inner padding.
@@ -43,8 +47,17 @@ extension WidgetExtensions on Widget {
   }
 
   /// Wraps this widget in [Align] using [alignment].
-  Widget aligned(AlignmentGeometry alignment) {
-    return Align(alignment: alignment, child: this);
+  Widget aligned(
+    AlignmentGeometry alignment, {
+    double? widthFactor,
+    double? heightFactor,
+  }) {
+    return Align(
+      alignment: alignment,
+      widthFactor: widthFactor,
+      heightFactor: heightFactor,
+      child: this,
+    );
   }
 
   /// Wraps this widget in a [ConstrainedBox] with the supplied size limits.

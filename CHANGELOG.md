@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Deprecated the ignored `adaptive` parameter of `showModalSheet` and documented
+  its Material presentation and drag behavior on all platforms.
+
+- Added public category libraries for configuration, contracts, exceptions,
+  extensions, helpers, services, utilities, and validation. `msbx.dart` now
+  reexports these libraries while preserving its existing public API.
 - Documented the existing configuration, contracts, exceptions, extensions,
   presentation helpers, service lifecycle, utilities, and validation APIs.
 - Replaced the template README with installation instructions, usage examples,

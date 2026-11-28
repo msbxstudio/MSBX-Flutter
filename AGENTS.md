@@ -20,7 +20,8 @@ guía; no interpretes una preferencia de la IA como una decisión del proyecto.
 
 | Ruta | Contenido |
 | --- | --- |
-| `lib/msbx.dart` | Fachada pública agregada con exports explícitos agrupados por responsabilidad. |
+| `lib/msbx.dart` | Fachada pública agregada que reexporta las ocho fachadas por categoría. |
+| `lib/{config,contracts,exceptions,extensions,helpers,services,utils,validation}.dart` | Fachadas públicas por categoría; solo documentación y exports explícitos de su directorio en `src/`. |
 | `lib/src/config/` | Configuración de entorno y constantes de layout. |
 | `lib/src/contracts/` | Interfaces de capacidades reutilizables, sin implementación. |
 | `lib/src/exceptions/` | `AppException` y excepciones concretas de aplicación. |
@@ -49,23 +50,26 @@ guía; no interpretes una preferencia de la IA como una decisión del proyecto.
 
 ## API pública e imports
 
-- La entrada pública actual es `package:msbx/msbx.dart`. Consumidores y pruebas
-  de API usan esa entrada, no `package:msbx/src/...`.
+- Las entradas públicas son `package:msbx/msbx.dart` y las ocho fachadas por
+  categoría: `config.dart`, `contracts.dart`, `exceptions.dart`, `extensions.dart`,
+  `helpers.dart`, `services.dart`, `utils.dart` y `validation.dart`.
+  Consumidores y pruebas de API usan esas entradas, no `package:msbx/src/...`.
 - Dentro de `lib`, usa imports relativos directos entre implementaciones:
   `import 'validator.dart';`, `import '../config/breakpoints.dart';`.
 - Nunca importes `msbx.dart` ni una fachada agregada desde `lib/src/`.
   Evita ciclos y dependencias sobre categorías que no se usan.
 - Imports de SDK o terceros usan `dart:` y `package:`. No cruces el límite
   de `lib` con imports relativos desde `test` u otros directorios.
-- Al añadir una API para consumidores, añade su export explícito a la sección
-  correspondiente de `lib/msbx.dart`. Conserva nombres y rutas públicas,
-  parámetros, genéricos, nullability y códigos de error existentes.
-- `contracts.dart`, `validation.dart` y otras fachadas por categoría son una
-  recomendación del README, **no existen actualmente**. No las des por creadas
-  ni las añadas automáticamente durante tareas ajenas a esa API.
-- Si se solicita añadir fachadas, coloca solo exports y documentación en la
-  raíz de `lib`, conserva implementaciones en `src` y mantén `msbx.dart`
-  compatible como agregador. Evita inventarios duplicados de exports.
+- Al añadir una API para consumidores, añade su export explícito a la fachada
+  de su categoría. `msbx.dart` la expone transitivamente: no dupliques allí los
+  exports de `src/`. Conserva nombres y rutas públicas, parámetros, genéricos,
+  nullability y códigos de error existentes.
+- Mantén las fachadas en la raíz de `lib` y las implementaciones en `src/`.
+  Cada fachada expone su categoría, sin reexportar otras para resolver imports
+  del consumidor. Por ejemplo, `validation.dart` reúne motor y reglas;
+  las extensiones de validación no se reexportan desde `extensions.dart`.
+- Mantén `msbx.dart` compatible como agregador de todas las categorías. No
+  crees fachadas por archivo o por subgrupos sin una necesidad solicitada.
 - No reexportes dependencias enteras ni expongas detalles privados por
   comodidad. No sustituyas bibliotecas independientes por `part`/`part of`.
 

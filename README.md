@@ -24,10 +24,17 @@ dependencies:
     path: ../MSBX
 ```
 
-Ejecuta `flutter pub get` en la aplicación consumidora. Importa la API pública:
+Ejecuta `flutter pub get` en la aplicación consumidora. Importa toda la API:
 
 ```dart
 import 'package:msbx/msbx.dart';
+```
+
+También puedes importar solo las categorías que necesites:
+
+```dart
+import 'package:msbx/contracts.dart';
+import 'package:msbx/validation.dart';
 ```
 
 No importes `package:msbx/src/...` desde otro paquete: son rutas internas.
@@ -45,12 +52,21 @@ aplicación consumidora; normalmente con `uses-material-design: true`.
 
 La organización es por responsabilidad técnica. Es adecuada para un paquete
 pequeño de utilidades transversales: cada archivo contiene un concepto o un
-grupo relacionado, y `lib/msbx.dart` expone la API mediante exports explícitos.
+grupo relacionado. Las fachadas por categoría exponen archivos de `src/`
+mediante exports explícitos y `lib/msbx.dart` reúne todas las fachadas.
 No hay capas de dominio, datos y presentación de una aplicación.
 
 ```text
 lib/
-  msbx.dart                  # Entrada pública; exports y documentación
+  msbx.dart                  # Entrada pública agregada
+  config.dart                # Configuración y breakpoints
+  contracts.dart             # Contratos
+  exceptions.dart            # Excepciones
+  extensions.dart            # Extensiones generales
+  helpers.dart               # Helpers de presentación
+  services.dart              # Ciclo de vida de servicios
+  utils.dart                 # Utilidades
+  validation.dart            # Motor y reglas de validación
   src/
     config/                  # Entorno y umbrales de layout
     contracts/               # Interfaces reutilizables
@@ -94,28 +110,34 @@ dependen de Flutter en su implementación. `AppService` y `Debugger` usan
 y los helpers dependen de las bibliotecas visuales. Esta separación no
 convierte al paquete completo en una dependencia para Dart sin Flutter.
 
-## Imports por categoría: evaluación
+## Imports públicos
 
-**Son una buena evolución opcional**, especialmente para expresar que un
-archivo consumidor solo depende de contratos o validación. La estructura
-actual ofrece grupos coherentes para hacerlo. Dart permite una biblioteca
-principal y otras entradas públicas en la raíz de `lib`
+Puedes usar `msbx.dart` para toda la API o elegir entradas por categoría.
+Ambas formas exponen las mismas declaraciones; no crean copias de los tipos.
+Dart permite una biblioteca principal y otras entradas públicas en la raíz de `lib`
 ([organización oficial de paquetes](https://dart.dev/tools/pub/create-packages)).
 
-Actualmente **solo existe `package:msbx/msbx.dart`**. Una futura entrada
-`lib/contracts.dart` podría reexportar las cuatro interfaces de `src/contracts/`;
-entonces se podría importar `package:msbx/contracts.dart`. La recomendación es
-añadir esas fachadas cuando se soliciten, conservando `msbx.dart` como entrada
-agregada compatible.
+| Import | Contenido |
+| --- | --- |
+| `package:msbx/msbx.dart` | Toda la API pública. |
+| `package:msbx/config.dart` | `Env` y `Breakpoints`. |
+| `package:msbx/contracts.dart` | `Copyable`, `Disposable`, `Initializable` y `Refreshable`. |
+| `package:msbx/exceptions.dart` | `AppException` y todas las excepciones concretas. |
+| `package:msbx/extensions.dart` | Extensiones generales sobre contexto, fechas, iterables de widgets, estado y widgets. |
+| `package:msbx/helpers.dart` | Layout, tema, navegación, modales y snackbars. |
+| `package:msbx/services.dart` | `AppService`. |
+| `package:msbx/utils.dart` | Casting, `Debugger` y `withTimeout`. |
+| `package:msbx/validation.dart` | `Validator`, `ValidationRule` y todas las reglas. |
 
 Ventajas: dependencias más explícitas en cada archivo consumidor, menos
 símbolos y extensiones en su ámbito y acceso independiente de las rutas
 internas. Coste: mantener y verificar más superficies públicas. Cada fachada
-debe exponer un conjunto coherente; la de validación incluiría motor y reglas.
+expone un conjunto coherente; la de validación incluye motor y reglas.
 
-No hace falta una fachada por archivo ni mover implementaciones a la raíz.
-Tampoco añadir todas las categorías solo por simetría. Si se incorporan,
-`msbx.dart` puede reexportarlas para evitar inventarios de exports duplicados.
+Cada fachada reexporta únicamente los archivos de su categoría en `src/`.
+`msbx.dart` reexporta esas ocho fachadas, evitando inventarios duplicados.
+Los imports internos siguen apuntando directamente a las implementaciones;
+no dependen de las fachadas públicas.
 
 El motivo principal es claridad, no una reducción garantizada del binario.
 Flutter elimina código Dart no utilizado mediante tree shaking en
@@ -311,9 +333,14 @@ su resultado síncrono/asíncrono y propaga sus errores.
 ### Navegación, modales y snackbars
 
 `pageOf<T>` crea páginas Cupertino en iOS y Material en las demás plataformas
-nativas; `transition: false` elimina transiciones. `showModalDialog`,
-`showModalSheet` y `showModalPage` adaptan la presentación a iOS cuando
-`adaptive` está habilitado y devuelven el resultado del cierre.
+nativas; `transition: false` elimina transiciones. `showModalDialog` y
+`showModalPage` adaptan la presentación a iOS cuando `adaptive` está habilitado.
+Los tres helpers de modales devuelven el resultado del cierre.
+
+`showModalSheet` usa `showModalBottomSheet` de Material en todas las plataformas,
+incluido iOS, sin consultar la plataforma. Su parámetro `adaptive` está obsoleto,
+se ignora y debe omitirse en las llamadas. `draggable` controla el arrastre para
+cerrar y la barra personalizada; `dismissible` controla el cierre al tocar fuera.
 
 Los modales usan el navegador raíz. La página Cupertino habilita navegación
 anidada; la Material ocupa el 93 % de la altura de pantalla. `showModalPage`
@@ -338,9 +365,10 @@ estos límites concretos:
    constructor en invocaciones constantes
    ([referencia oficial](https://api.dart.dev/dart-core/String/String.fromEnvironment.html)).
    Además, esa rama no pasa `defaultValue`; su fallback es `''`.
-2. **Helpers web:** modales y `pageOf` con transiciones consultan
-   `Platform.isIOS` de `dart:io`, incompatible con ejecución en web. En los
-   modales, `adaptive: false` no evita la consulta porque se evalúa primero.
+2. **Helpers web:** `showModalDialog`, `showModalPage` y `pageOf` con
+   transiciones consultan `Platform.isIOS` de `dart:io`, incompatible con
+   ejecución en web. En esos dos helpers de modales, `adaptive: false` no evita
+   la consulta porque se evalúa primero. `showModalSheet` no hace esa consulta.
    Esto no implica que todas las utilidades fallen en web, pero tampoco
    permite anunciar soporte web integral.
 3. **Separadores filtrados:** `divide` elimina siempre el último elemento
@@ -359,8 +387,9 @@ estos límites concretos:
    `LICENSE` sigue siendo un placeholder y `homepage` está vacío. La licencia
    requiere una decisión del propietario; no se presume ninguna.
 
-Son pendientes observados, no patrones que deban replicarse. Esta revisión
-no modifica comportamiento, firmas ni exports.
+Son pendientes observados, no patrones que deban replicarse. Las fachadas
+por categoría conservan las firmas y el comportamiento de las implementaciones;
+no corrigen estas limitaciones.
 
 ## Desarrollo
 

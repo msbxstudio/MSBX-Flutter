@@ -32,13 +32,13 @@ homepage:
 # Defines the supported Dart and Flutter SDK versions.
 # Dependency resolution requires the installed SDKs to satisfy these constraints.
 environment:
-  # Minimum supported Dart SDK version and compatible future releases.
-  # The caret constraint allows versions >=3.13.4 and <4.0.0.
-  sdk: ^3.13.4
+  # Minimum supported Dart SDK version: 3.14.0.
+  # Allows compatible versions >=3.14.0 and <4.0.0.
+  sdk: ^3.14.0
 
-  # Minimum required Flutter SDK version.
-  # No explicit upper bound is defined.
-  flutter: ">=1.17.0"
+  # Minimum supported Flutter SDK version: 3.50.1.
+  # Allows Flutter 3.50.1 and newer versions.
+  flutter: ">=3.50.1"
 
 # =============================================================================
 # Runtime Dependencies
@@ -121,3 +121,6 @@ flutter:
   # Material widgets remain available through the Flutter SDK.
   # Material icons must be provided separately if required.
   uses-material-design: false
+
+  assets:
+    - assets/images/noise.png
