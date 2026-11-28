@@ -88,8 +88,16 @@ Future<T?> showModalSheet<T>(
       padding: padding ?? EdgeInsets.zero,
       margin: margin ?? EdgeInsets.zero,
 
-      color: Colors.transparent,
       constraints: constraints,
+
+      decoration: BoxDecoration(
+        borderRadius:
+            borderRadius ??
+            const BorderRadius.vertical(top: Radius.circular(24.0)),
+
+        border: border,
+        color: Colors.transparent,
+      ),
 
       child: ClipRRect(
         borderRadius:
