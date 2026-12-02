@@ -12,12 +12,12 @@ abstract class AppService<T extends Object> {
   /// Creates a service using an existing [instance].
   ///
   /// [initialize] must still complete before [service] can be accessed.
-  AppService.eager(T instance) : _instance = instance, _factory = null;
+  new eager(T instance) : _instance = instance, _factory = null;
 
   /// Creates a service using a deferred [factory].
   ///
   /// The factory is invoked during [initialize].
-  AppService.lazy(FutureOr<T> Function() factory) : _factory = factory;
+  new lazy(FutureOr<T> Function() factory) : _factory = factory;
 
   final FutureOr<T> Function()? _factory;
 

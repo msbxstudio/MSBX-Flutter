@@ -9,7 +9,7 @@ import 'package:material_ui/material_ui.dart';
 /// the page to appear and disappear immediately.
 final class _NoTransitionPage<T> extends Page<T> {
   /// Creates a page without navigation transitions.
-  const _NoTransitionPage({
+  const new({
     required this.child,
     super.key,
     super.name,
