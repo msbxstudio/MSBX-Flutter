@@ -82,6 +82,10 @@ final class NavigationButton<T extends Object> extends StatelessWidget {
   /// while unspecified properties retain their default values.
   final ButtonStyle? style;
 
+  /// Whether predefined navigation actions target the root navigator.
+  ///
+  /// When false, the nearest enclosing [Navigator] is used instead.
+  /// This property has no effect on custom navigation actions.
   final bool rootNavigator;
 
   /// Determines the button's action and fallback tooltip.
@@ -94,13 +98,19 @@ final class NavigationButton<T extends Object> extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Tooltip(
-      message: tooltip ?? '',
+      message:
+          tooltip ??
+          switch (_type) {
+            _NavigationButtonType.back => 'Back',
+            _NavigationButtonType.close => 'Close',
+            _ => '',
+          },
 
       child: IconButton(
         onPressed: switch (_type) {
           _NavigationButtonType.custom => onPressed,
           _ => () {
-            Navigator.of(context, rootNavigator: rootNavigator).pop(result);
+            Navigator.of(context, rootNavigator: rootNavigator).pop<T>(result);
           },
         },
 
