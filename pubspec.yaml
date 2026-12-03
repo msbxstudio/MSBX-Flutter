@@ -69,19 +69,8 @@ dependencies:
   # Supports the development of interfaces following iOS design conventions.
   cupertino_ui: ^1.1.3
 
-  # ---------------------------------------------------------------------------
-  # Environment Configuration
-  # ---------------------------------------------------------------------------
-
-  # Loads key-value configuration from .env files at runtime.
-  # Supports environment-dependent settings without hardcoding values.
-  #
-  # Environment files must be explicitly configured as Flutter assets
-  # when loaded through the Flutter asset bundle.
-  #
-  # Note: Bundled environment variables are not secure storage.
-  # Sensitive credentials and private secrets must not be embedded.
-  flutter_dotenv: ^6.0.1
+  # Lucide icon set for Flutter.
+  lucide_flutter: ^1.77.0
 
 # =============================================================================
 # Development Dependencies
