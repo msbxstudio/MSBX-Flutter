@@ -13,7 +13,7 @@ final class PromptDialogAction<T> {
   ///
   /// The [value] and [label] are required. By default, the action is neither
   /// the default action nor a destructive action.
-  const PromptDialogAction({
+  const new({
     required this.value,
     required this.label,
     this.isDefault = false,
@@ -58,7 +58,7 @@ final class PromptDialog<T> extends StatelessWidget {
   ///
   /// The [title] and [message] are optional, and [actions] defaults to an
   /// empty list.
-  const PromptDialog({
+  const new({
     super.key,
     this.title,
     this.message,
@@ -72,7 +72,7 @@ final class PromptDialog<T> extends StatelessWidget {
   ///
   /// The [title] and [message] are optional, and [actions] defaults to an
   /// empty list.
-  const PromptDialog.adaptive({
+  const new adaptive({
     super.key,
     this.title,
     this.message,

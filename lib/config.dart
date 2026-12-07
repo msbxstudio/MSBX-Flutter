@@ -5,4 +5,3 @@
 library;
 
 export 'src/config/breakpoints.dart';
-export 'src/config/env.dart';

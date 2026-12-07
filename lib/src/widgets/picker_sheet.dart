@@ -12,7 +12,7 @@ final class PickerSheetItem<T> {
   /// Creates a picker option with a required [value] and [label].
   ///
   /// The [isSelected] parameter defaults to `false`.
-  const PickerSheetItem({
+  const new({
     required this.value,
     required this.label,
     this.isSelected = false,
@@ -56,7 +56,7 @@ final class PickerSheet<T> extends StatelessWidget {
   ///
   /// The [looping] parameter is ignored by this constructor because the
   /// radio-button layout does not scroll.
-  const PickerSheet({
+  const new({
     super.key,
     required this.onChanged,
     required this.items,
@@ -72,7 +72,7 @@ final class PickerSheet<T> extends StatelessWidget {
   /// The [items] list must contain at least one option.
   ///
   /// The [looping] parameter controls continuous scrolling on iOS.
-  const PickerSheet.adaptive({
+  const new adaptive({
     super.key,
     required this.onChanged,
     required this.items,

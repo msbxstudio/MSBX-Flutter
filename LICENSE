@@ -1,1 +1,101 @@
-TODO: Add your license here.
+MSBX — CONDICIONES PROPIETARIAS DE USO
+Todos los derechos reservados a sus respectivos titulares.
+
+1. ALCANCE Y TITULARIDAD
+
+Estas condiciones se aplican al código fuente, documentación y recursos
+originales de MSBX (en adelante, el «Software»). Los derechos sobre el Software
+pertenecen a sus titulares legítimos (en adelante, el «Titular»). El acceso al
+repositorio, la entrega de una copia o la presencia de ejemplos de integración
+no conceden por sí solos autorización de uso, modificación o distribución.
+
+Este documento no concede una licencia pública de uso. Las autorizaciones
+individuales deben ser otorgadas previamente y por escrito por el Titular o
+por una persona facultada para representarlo.
+
+2. USO SUJETO A AUTORIZACIÓN
+
+Solo se permite utilizar el Software con autorización previa, expresa y por
+escrito. La autorización debe identificar al beneficiario y delimitar el uso
+permitido, incluidos, según corresponda, los proyectos, aplicaciones, equipos,
+copias, entornos, plazo y formas de distribución autorizados.
+
+El permiso de uso no implica transferencia de titularidad, exclusividad,
+sublicencia, derecho de redistribución ni derecho de modificación. Cada derecho
+debe estar comprendido expresamente en la autorización. Las copias necesarias
+para instalar, compilar o ejecutar el Software deben quedar comprendidas en
+el permiso de uso; no habilitan su difusión o entrega a terceros.
+
+La incorporación del Software a una aplicación, incluida su distribución en
+forma compilada, debe estar comprendida en la autorización correspondiente.
+Estas condiciones no atribuyen al Titular derechos sobre el código independiente
+de la aplicación que utiliza MSBX.
+
+3. PROHIBICIÓN DE MODIFICAR EL CÓDIGO ORIGINAL
+
+El permiso de uso no permite modificar, adaptar, traducir, corregir, transformar,
+eliminar, sustituir ni alterar de otra forma el código fuente original de MSBX,
+total o parcialmente. La prohibición incluye cambios locales, parches y cambios
+realizados mediante herramientas automatizadas, aunque no se distribuyan.
+
+La compilación ordinaria para un uso autorizado no concede permiso para editar
+el código fuente. La única excepción de modificación prevista para terceros en
+estas condiciones es la de un fork separado expresamente autorizado conforme
+al apartado 4. El mantenimiento del proyecto por su Titular no queda limitado
+por estas condiciones.
+
+4. FORKS: COPIA Y MODIFICACIÓN POR PERMISO ESPECÍFICO
+
+Copiar total o parcialmente el código para crear un proyecto derivado o fork
+requiere autorización previa, expresa, específica y por escrito del Titular.
+El permiso general de uso no basta para crear un fork.
+
+La autorización de fork debe identificar el código o versión que puede
+copiarse, su beneficiario y el alcance de la copia. Solo podrá modificarse el
+código de ese fork si la autorización concede expresamente ese derecho y
+dentro de los límites que establezca. Autorizar la copia o creación del fork
+no autoriza por sí solo modificaciones.
+
+La autorización para modificar un fork no permite alterar el repositorio
+original de MSBX, publicar el fork, distribuirlo, sublicenciarlo ni entregar
+su código a terceros, salvo que esos actos también se autoricen expresamente.
+El fork debe conservar esta información de derechos y las condiciones aplicables
+al código original, salvo que el Titular autorice por escrito otros términos.
+
+Crear un fork no transfiere la titularidad del código original ni lo convierte
+en software de libre uso. Los derechos sobre aportaciones independientes al
+fork se regirán por la ley y por los acuerdos escritos correspondientes.
+
+5. COPIA, DISTRIBUCIÓN Y AVISOS
+
+Fuera de lo expresamente autorizado, no se permite copiar, publicar, vender,
+ceder, sublicenciar, redistribuir ni poner el Software o partes de él a
+disposición de terceros, en código fuente o compilado. Tampoco se permite
+eliminar o falsear avisos de titularidad, licencia o procedencia.
+
+6. COMPONENTES DE TERCEROS Y LÍMITES LEGALES
+
+Estas condiciones abarcan únicamente los derechos que el Titular puede conceder
+sobre MSBX. Las dependencias y los componentes de terceros conservan sus propias
+licencias y avisos; estas condiciones no los sustituyen ni restringen los
+derechos concedidos directamente por sus titulares.
+
+Nada de lo aquí dispuesto pretende excluir derechos, excepciones o limitaciones
+que la legislación aplicable reconozca y que no puedan restringirse válidamente
+mediante acuerdo.
+
+7. AUSENCIA DE GARANTÍAS
+
+Salvo acuerdo escrito en contrario y en la medida permitida por la legislación
+aplicable, el Software se proporciona «tal cual», sin garantías de funcionamiento,
+idoneidad, disponibilidad, mantenimiento o ausencia de errores. En esa misma
+medida, sus titulares no asumen responsabilidad por los daños derivados de su
+uso. Esta cláusula no limita responsabilidades legalmente irrenunciables.
+
+8. PREVALENCIA DE AUTORIZACIONES ESPECÍFICAS
+
+Una autorización o contrato específico otorgado por escrito por el Titular
+prevalece sobre estas condiciones únicamente en los puntos que modifique
+expresamente. Los derechos no concedidos quedan reservados. El silencio, el
+acceso técnico al repositorio o una autorización para un fin distinto no
+constituyen permiso adicional.
