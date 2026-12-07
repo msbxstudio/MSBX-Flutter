@@ -18,9 +18,10 @@ enum _NavigationButtonType {
 /// A themed navigation button that supports backward navigation,
 /// route dismissal, and custom actions.
 ///
-/// Predefined variants pop the current route through [routerProvider],
-/// optionally returning a result of type [T]. Custom variants delegate
-/// their behavior to the supplied callback.
+/// Predefined variants pop a route through [Navigator], optionally returning
+/// a result of type [T]. They target the nearest navigator unless
+/// [rootNavigator] is enabled. Custom variants delegate their behavior to
+/// the supplied callback.
 final class NavigationButton<T extends Object> extends StatelessWidget {
   /// Creates a navigation button with caller-defined content and behavior.
   ///
@@ -65,15 +66,16 @@ final class NavigationButton<T extends Object> extends StatelessWidget {
   /// The visual content displayed within the button.
   final Widget child;
 
-  /// The optional value passed to the router when popping the current route.
+  /// The optional value passed to the navigator when popping the current route.
   ///
   /// This value is not used by custom navigation actions.
   final T? result;
 
   /// The message displayed by the button's tooltip.
   ///
-  /// When null, predefined variants use their corresponding localized
-  /// labels, while custom variants use an empty message.
+  /// When null, the back and close variants use the English labels `'Back'`
+  /// and `'Close'`, respectively. Custom variants use an empty message.
+  /// Supply a translated message to localize the tooltip.
   final String? tooltip;
 
   /// Overrides the default visual properties of the button.
@@ -91,7 +93,7 @@ final class NavigationButton<T extends Object> extends StatelessWidget {
   /// Determines the button's action and fallback tooltip.
   final _NavigationButtonType _type;
 
-  /// Builds the button using the inherited theme, localized tooltip,
+  /// Builds the button using the inherited theme, configured tooltip,
   /// and action associated with the selected navigation variant.
   @override
   Widget build(BuildContext context) {
