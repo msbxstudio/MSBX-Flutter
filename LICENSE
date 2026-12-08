@@ -1,79 +1,388 @@
+ENGLISH (EN)
+
+MSBX — PROPRIETARY TERMS OF USE
+All rights reserved to their respective holders.
+
+1. SCOPE AND OWNERSHIP
+
+These terms apply to the original source code, documentation, and resources
+of MSBX (hereinafter, the “Software”). The rights in the Software belong to
+their lawful holders (hereinafter, the “Rights Holder”).
+
+Publishing the Software in a public GitHub repository makes it publicly
+accessible but does not make it open-source software, free software in the
+sense of unrestricted freedom to modify, or public domain software. Nor does
+it imply a waiver of ownership.
+
+The permissions set out in Sections 2, 3, 5, and 6 are granted or recognized
+without the need for individual authorization. Except for those permissions
+and rights recognized under applicable law, any act requiring the Rights
+Holder’s consent requires prior, express, written authorization from the
+Rights Holder or a person authorized to represent them.
+
+2. PERMISSIONS ARISING FROM GITHUB’S TERMS
+
+While the Software is published in a public GitHub repository, and without
+prejudice to any rights that survive its removal, all permissions granted by
+the Rights Holder under the applicable GitHub terms of service are recognized
+in full, including additional terms for the relevant products or services.
+
+GitHub’s general terms are available at:
+https://docs.github.com/en/site-policy/github-terms/github-terms-of-service
+
+In particular:
+
+(a) Other users may access, consult, and view the Software and exercise the
+nonexclusive rights to use, display, perform, and reproduce it through forks
+that those terms grant them, through the service and within the scope of its
+functionality. No individual authorization is required for acts covered by
+those rights.
+
+(b) Creating, hosting, and maintaining forks through GitHub’s functionality,
+as well as viewing and accessing those copies, is permitted within the scope
+of the permissions granted by its terms. Technical copies, downloads, and
+other operations are permitted without additional authorization to the extent
+that they are covered by those permissions or applicable law.
+
+(c) GitHub, its affiliates, and other beneficiaries of the applicable
+permissions may exercise the rights granted to them to host, store, archive,
+reproduce, analyze, display, and process the Software, as well as to provide,
+develop, and improve their services and to develop, train, and improve
+artificial intelligence and machine learning technologies, within the scope
+of the corresponding terms. Applicable permissions and limitations relating
+to moral rights, lawful access, reciprocity of access, and artificial
+intelligence features are likewise recognized, where applicable.
+
+The foregoing enumeration is illustrative and neither limits nor expands the
+rights granted under GitHub’s terms. The fact that an operation is technically
+possible through a GitHub feature does not, in itself, mean that it is legally
+authorized with respect to the Software.
+
+Nothing in these terms restricts permissions validly granted under GitHub’s
+terms. In the event of a conflict, those permissions prevail only within their
+own scope. Their duration, survival, and termination are governed by the terms
+under which they are granted.
+
+3. PERMITTED USE
+
+The Rights Holder grants any recipient a nonexclusive, worldwide,
+royalty-free license to use the Software without individual authorization,
+for personal, academic, professional, internal, or commercial purposes,
+subject to these terms.
+
+This license permits downloading, cloning, copying, installing, compiling,
+executing, testing, and integrating the Software, in whole or in unmodified
+parts, including as a dependency in applications, libraries, products, or
+services, whether free of charge or paid. The Software may be used in
+production environments and to provide services to third parties, including
+hosted services.
+
+Independent code may interact with the Software through its interfaces.
+External configuration, wrappers, extensions, and ordinary build, packaging,
+and deployment operations are permitted, provided they do not alter the
+original source code or constitute an unauthorized modification of the
+Software. Ordinary compilation and format conversion required for
+distribution or execution are not, by themselves, prohibited modifications.
+
+The Software may be used with automated tools and for artificial
+intelligence or machine learning purposes, subject to the same restrictions
+on modification, applicable law, and the terms recognized in Section 2.
+
+The permission to use the Software includes the distribution rights
+described in Section 6 but does not transfer ownership or grant the right to
+modify the Software. These terms do not grant the Rights Holder any rights
+in the independent code of an application that uses MSBX.
+
+4. MODIFICATION OF THE ORIGINAL CODE
+
+Except for acts covered by Section 2 or applicable law, modifying, adapting,
+translating, correcting, transforming, removing, replacing, or otherwise
+altering the original MSBX source code, documentation, or resources, or
+creating modified versions of the Software, in whole or in part, is not
+permitted without the Rights Holder’s prior, express, written authorization.
+This restriction includes local changes, patches, changes within forks, and
+changes made using automated tools, even if they are not distributed.
+
+The permitted use, integration, configuration, compilation, and packaging
+described in Section 3, and the copying and distribution of unmodified
+portions described in Section 6, do not in themselves constitute prohibited
+modifications. They do not grant permission to edit the original code or
+distribute altered versions.
+
+Permission to modify must identify the separate fork or copy and the scope
+of the authorized modifications, unless otherwise agreed in writing.
+Maintenance of the project by its Rights Holder is not restricted by these
+terms.
+
+5. FORKS AND DERIVATIVE PROJECTS
+
+Creating, hosting, and maintaining unmodified forks or copies of the
+Software, on GitHub or elsewhere, is permitted without individual
+authorization, subject to Sections 2 and 6. Creating a fork does not, in
+itself, grant the right to modify the Software.
+
+Modifications and derivative versions incorporating alterations to the
+Software, including within GitHub forks, require prior, express, written
+authorization when not covered by Section 2 or applicable law. The technical
+availability of editing tools or pull requests does not, in itself,
+constitute such authorization.
+
+An authorization to modify must identify the beneficiary, the relevant code
+or version, and the scope of the rights granted. Authorizing modification
+does not, in itself, authorize publication or distribution of a modified
+version; those rights must be expressly granted when required. Acts already
+permitted under these terms, GitHub’s terms, or applicable law do not
+require additional authorization.
+
+Forks and copies must retain the ownership information and terms applicable
+to the original Software, as provided in Section 6. Creating a fork does not
+transfer ownership of the original code. Rights in independent contributions
+are governed by applicable law, GitHub’s terms, and the corresponding
+written agreements. Submitting a contribution does not, in itself, imply its
+acceptance or the transfer of its ownership.
+
+6. COPYING, DISTRIBUTION, AND NOTICES
+
+Copying, publishing, hosting, sharing, selling, and redistributing the
+Software in unmodified form, in whole or in unmodified parts, in source or
+compiled form, is permitted without individual authorization, whether
+independently or as part of a free or commercial application, library,
+product, or service, subject to these terms.
+
+Copies and distributions must retain the applicable copyright, license, and
+provenance notices and include a copy of these terms in the distribution or
+its accompanying documentation. No notice may be removed or falsified,
+except to the extent expressly authorized by the Rights Holder or permitted
+under GitHub’s terms or applicable law.
+
+Recipients receive the permissions in these terms directly from the Rights
+Holder. Distributors may charge for copies or associated products and
+services and license their independent code under separate terms, but may
+not claim ownership of the Software, relicense it under different terms, or
+grant rights in it that exceed these terms without prior, express, written
+authorization.
+
+Publishing, distributing, or otherwise making modified versions of the
+Software available requires the Rights Holder’s prior, express, written
+authorization, except to the extent already permitted by Section 2 or
+applicable law.
+
+7. THIRD-PARTY COMPONENTS AND LEGAL LIMITATIONS
+
+These terms cover only the rights that the Rights Holder may grant in MSBX.
+Dependencies and third-party components retain their own licenses and notices;
+these terms neither replace them nor restrict the rights granted directly by
+their respective holders.
+
+Nothing in these terms is intended to exclude rights, exceptions, or
+limitations recognized by applicable law that cannot validly be restricted
+by agreement. Nor is authorization required for acts that, under applicable
+law, do not require the Rights Holder’s consent.
+
+8. DISCLAIMER OF WARRANTIES
+
+Unless otherwise agreed in writing and to the extent permitted by applicable
+law, the Software is provided “as is,” without warranties of functionality,
+fitness, availability, maintenance, or freedom from errors. To the same
+extent, its rights holders assume no liability for damages arising from its
+use. This clause does not limit liabilities that cannot be waived under law.
+
+9. PRECEDENCE OF SPECIFIC AUTHORIZATIONS AND RESERVATION OF RIGHTS
+
+A specific authorization or agreement granted in writing by the Rights Holder
+prevails over these terms only with respect to the provisions it expressly
+modifies, without restricting permissions already granted under GitHub’s
+terms or rights that cannot be waived under law.
+
+All rights not granted are reserved. Silence, technical access to the
+repository, or authorization for a different purpose does not constitute
+additional permission.
+
+Changing the repository’s visibility or removing the Software does not revoke
+the permissions granted by these terms for copies already lawfully received,
+provided these terms are complied with, or permissions that must survive
+under GitHub’s terms, applicable law, or a specific authorization that
+remains in effect.
+
+===============================================================================
+
+ESPAÑOL (ES)
+
 MSBX — CONDICIONES PROPIETARIAS DE USO
 Todos los derechos reservados a sus respectivos titulares.
 
 1. ALCANCE Y TITULARIDAD
 
 Estas condiciones se aplican al código fuente, documentación y recursos
-originales de MSBX (en adelante, el «Software»). Los derechos sobre el Software
-pertenecen a sus titulares legítimos (en adelante, el «Titular»). El acceso al
-repositorio, la entrega de una copia o la presencia de ejemplos de integración
-no conceden por sí solos autorización de uso, modificación o distribución.
+originales de MSBX (en adelante, el «Software»). Los derechos sobre el
+Software pertenecen a sus titulares legítimos (en adelante, el «Titular»).
 
-Este documento no concede una licencia pública de uso. Las autorizaciones
-individuales deben ser otorgadas previamente y por escrito por el Titular o
-por una persona facultada para representarlo.
+La publicación del Software en un repositorio público de GitHub permite su
+acceso público, pero no lo convierte en software de código abierto, software
+libre en el sentido de libertad irrestricta de modificación ni de dominio
+público. Tampoco implica una renuncia a su titularidad.
 
-2. USO SUJETO A AUTORIZACIÓN
+Los permisos establecidos en los apartados 2, 3, 5 y 6 se conceden o
+reconocen sin necesidad de autorización individual. Fuera de estos y de los
+derechos reconocidos por la legislación aplicable, todo acto que requiera el
+consentimiento del Titular exige su autorización previa, expresa y por
+escrito, otorgada por este o por una persona facultada para representarlo.
 
-Solo se permite utilizar el Software con autorización previa, expresa y por
-escrito. La autorización debe identificar al beneficiario y delimitar el uso
-permitido, incluidos, según corresponda, los proyectos, aplicaciones, equipos,
-copias, entornos, plazo y formas de distribución autorizados.
+2. PERMISOS DERIVADOS DE LOS TÉRMINOS DE GITHUB
 
-El permiso de uso no implica transferencia de titularidad, exclusividad,
-sublicencia, derecho de redistribución ni derecho de modificación. Cada derecho
-debe estar comprendido expresamente en la autorización. Las copias necesarias
-para instalar, compilar o ejecutar el Software deben quedar comprendidas en
-el permiso de uso; no habilitan su difusión o entrega a terceros.
+Mientras el Software esté publicado en un repositorio público de GitHub, y
+sin perjuicio de los derechos que subsistan tras su retirada, se reconocen
+íntegramente los permisos concedidos por el Titular en virtud de los términos
+de servicio de GitHub que le resulten aplicables, incluidos los términos
+adicionales de los productos o servicios correspondientes.
 
-La incorporación del Software a una aplicación, incluida su distribución en
-forma compilada, debe estar comprendida en la autorización correspondiente.
-Estas condiciones no atribuyen al Titular derechos sobre el código independiente
-de la aplicación que utiliza MSBX.
+Los términos generales de GitHub pueden consultarse en:
+https://docs.github.com/en/site-policy/github-terms/github-terms-of-service
 
-3. PROHIBICIÓN DE MODIFICAR EL CÓDIGO ORIGINAL
+En particular:
 
-El permiso de uso no permite modificar, adaptar, traducir, corregir, transformar,
-eliminar, sustituir ni alterar de otra forma el código fuente original de MSBX,
-total o parcialmente. La prohibición incluye cambios locales, parches y cambios
-realizados mediante herramientas automatizadas, aunque no se distribuyan.
+(a) Otros usuarios pueden acceder, consultar y visualizar el Software y ejercer
+los derechos no exclusivos de uso, exhibición, ejecución o representación y
+reproducción mediante forks que les confieran dichos términos, a través del
+servicio y dentro del alcance previsto por sus funcionalidades. No se requiere
+una autorización individual para los actos comprendidos en tales derechos.
 
-La compilación ordinaria para un uso autorizado no concede permiso para editar
-el código fuente. La única excepción de modificación prevista para terceros en
-estas condiciones es la de un fork separado expresamente autorizado conforme
-al apartado 4. El mantenimiento del proyecto por su Titular no queda limitado
+(b) Se permite crear, alojar y mantener forks mediante las funcionalidades de
+GitHub, así como visualizar y acceder a dichas copias, dentro del alcance de
+los permisos concedidos por sus términos. Las copias técnicas, descargas y
+otras operaciones quedan permitidas sin autorización adicional en la medida
+en que estén amparadas por esos permisos o por la legislación aplicable.
+
+(c) GitHub, sus afiliadas y demás beneficiarios de los permisos aplicables
+pueden ejercer los derechos que les hayan sido concedidos para alojar,
+almacenar, archivar, reproducir, analizar, mostrar y tratar el Software, así
+como para prestar, desarrollar y mejorar sus servicios y desarrollar,
+entrenar y mejorar tecnologías de inteligencia artificial y aprendizaje
+automático, dentro del alcance de los términos correspondientes. Se reconocen
+asimismo los permisos y limitaciones aplicables relativos a derechos morales,
+acceso lícito, reciprocidad de acceso y funcionalidades de inteligencia
+artificial, cuando correspondan.
+
+La enumeración anterior es ilustrativa y no limita ni amplía los derechos
+concedidos en virtud de los términos de GitHub. Que una operación sea
+técnicamente posible mediante una funcionalidad de GitHub no significa, por
+sí solo, que esté jurídicamente autorizada respecto del Software.
+
+Ninguna disposición de estas condiciones restringe los permisos válidamente
+concedidos en virtud de dichos términos. En caso de incompatibilidad, esos
+permisos prevalecen únicamente dentro de su propio alcance. Su duración,
+subsistencia y terminación se rigen por los términos que los establezcan.
+
+3. USO PERMITIDO
+
+El Titular concede a cualquier destinatario una licencia no exclusiva, de
+alcance mundial y libre de regalías para utilizar el Software sin
+autorización individual, con fines personales, académicos, profesionales,
+internos o comerciales, con sujeción a estas condiciones.
+
+Esta licencia permite descargar, clonar, copiar, instalar, compilar,
+ejecutar, probar e integrar el Software, en su totalidad o en partes sin
+modificar, incluso como dependencia de aplicaciones, bibliotecas, productos
+o servicios, gratuitos o de pago. El Software puede utilizarse en entornos
+de producción y para prestar servicios a terceros, incluidos servicios
+alojados.
+
+El código independiente puede interactuar con el Software mediante sus
+interfaces. Se permiten la configuración externa, los envoltorios
+(wrappers), las extensiones y las operaciones ordinarias de compilación,
+empaquetado y despliegue, siempre que no alteren el código fuente original
+ni constituyan una modificación no autorizada del Software. La compilación
+ordinaria y la conversión de formato necesaria para su distribución o
+ejecución no constituyen, por sí solas, modificaciones prohibidas.
+
+El Software puede utilizarse con herramientas automatizadas y con fines de
+inteligencia artificial o aprendizaje automático, sujeto a las mismas
+restricciones de modificación, a la legislación aplicable y a los términos
+reconocidos en el apartado 2.
+
+El permiso de uso comprende los derechos de distribución descritos en el
+apartado 6, pero no transfiere la titularidad ni concede el derecho a
+modificar el Software. Estas condiciones no atribuyen al Titular derechos
+sobre el código independiente de la aplicación que utiliza MSBX.
+
+4. MODIFICACIÓN DEL CÓDIGO ORIGINAL
+
+Salvo los actos amparados por el apartado 2 o por la legislación aplicable,
+no se permite modificar, adaptar, traducir, corregir, transformar, eliminar,
+sustituir ni alterar de otra forma el código fuente, la documentación o los
+recursos originales de MSBX, ni crear versiones modificadas del Software,
+total o parcialmente, sin autorización previa, expresa y por escrito del
+Titular. La restricción incluye cambios locales, parches, cambios en forks y
+cambios realizados mediante herramientas automatizadas, aunque no se
+distribuyan.
+
+El uso, la integración, la configuración, la compilación y el empaquetado
+permitidos en el apartado 3, y la copia y distribución de partes sin
+modificar descritas en el apartado 6, no constituyen por sí mismos
+modificaciones prohibidas. No conceden permiso para editar el código
+original ni distribuir versiones alteradas.
+
+El permiso de modificación deberá identificar el fork o copia separada y el
+alcance de las modificaciones autorizadas, salvo acuerdo escrito en
+contrario. El mantenimiento del proyecto por su Titular no queda limitado
 por estas condiciones.
 
-4. FORKS: COPIA Y MODIFICACIÓN POR PERMISO ESPECÍFICO
+5. FORKS Y PROYECTOS DERIVADOS
 
-Copiar total o parcialmente el código para crear un proyecto derivado o fork
-requiere autorización previa, expresa, específica y por escrito del Titular.
-El permiso general de uso no basta para crear un fork.
+Se permite crear, alojar y mantener forks o copias sin modificar del
+Software, en GitHub o fuera de esta plataforma, sin autorización individual,
+con sujeción a los apartados 2 y 6. Crear un fork no concede por sí solo
+derecho a modificar el Software.
 
-La autorización de fork debe identificar el código o versión que puede
-copiarse, su beneficiario y el alcance de la copia. Solo podrá modificarse el
-código de ese fork si la autorización concede expresamente ese derecho y
-dentro de los límites que establezca. Autorizar la copia o creación del fork
-no autoriza por sí solo modificaciones.
+Las modificaciones y versiones derivadas que incorporen alteraciones al
+Software, incluso dentro de forks de GitHub, requieren autorización previa,
+expresa y por escrito cuando no estén amparadas por el apartado 2 o por la
+legislación aplicable. La disponibilidad técnica de herramientas de edición
+o de pull requests no constituye por sí sola esa autorización.
 
-La autorización para modificar un fork no permite alterar el repositorio
-original de MSBX, publicar el fork, distribuirlo, sublicenciarlo ni entregar
-su código a terceros, salvo que esos actos también se autoricen expresamente.
-El fork debe conservar esta información de derechos y las condiciones aplicables
-al código original, salvo que el Titular autorice por escrito otros términos.
+La autorización de modificación debe identificar al beneficiario, el código
+o versión correspondiente y el alcance de los derechos concedidos. Autorizar
+la modificación no autoriza por sí solo la publicación o distribución de una
+versión modificada; estos derechos deben concederse expresamente cuando sea
+necesario. Los actos ya permitidos por estas condiciones, los términos de
+GitHub o la legislación aplicable no requieren autorización adicional.
 
-Crear un fork no transfiere la titularidad del código original ni lo convierte
-en software de libre uso. Los derechos sobre aportaciones independientes al
-fork se regirán por la ley y por los acuerdos escritos correspondientes.
+Los forks y copias deben conservar la información de titularidad y las
+condiciones aplicables al Software original, conforme al apartado 6. Crear
+un fork no transfiere la titularidad del código original. Los derechos sobre
+aportaciones independientes se regirán por la legislación aplicable, los
+términos de GitHub y los acuerdos escritos correspondientes. La presentación
+de una contribución no implica por sí sola su aceptación ni la cesión de su
+titularidad.
 
-5. COPIA, DISTRIBUCIÓN Y AVISOS
+6. COPIA, DISTRIBUCIÓN Y AVISOS
 
-Fuera de lo expresamente autorizado, no se permite copiar, publicar, vender,
-ceder, sublicenciar, redistribuir ni poner el Software o partes de él a
-disposición de terceros, en código fuente o compilado. Tampoco se permite
-eliminar o falsear avisos de titularidad, licencia o procedencia.
+Se permite copiar, publicar, alojar, compartir, vender y redistribuir el
+Software sin modificar, en su totalidad o en partes sin modificar, en código
+fuente o compilado, sin autorización individual, tanto de forma
+independiente como integrado en una aplicación, biblioteca, producto o
+servicio gratuito o comercial, con sujeción a estas condiciones.
 
-6. COMPONENTES DE TERCEROS Y LÍMITES LEGALES
+Las copias y distribuciones deben conservar los avisos aplicables de
+derechos de autor, licencia y procedencia e incluir una copia de estas
+condiciones en la distribución o en su documentación adjunta. No se permite
+eliminar ni falsear dichos avisos, salvo en la medida expresamente
+autorizada por el Titular o permitida por los términos de GitHub o la
+legislación aplicable.
+
+Los destinatarios reciben los permisos de estas condiciones directamente del
+Titular. Los distribuidores pueden cobrar por las copias o por productos y
+servicios asociados y licenciar su código independiente bajo condiciones
+distintas, pero no pueden atribuirse la titularidad del Software,
+relicenciarlo bajo otras condiciones ni conceder derechos sobre él que
+excedan estas condiciones sin autorización previa, expresa y por escrito.
+
+Publicar, distribuir o poner de cualquier otra forma a disposición versiones
+modificadas del Software requiere autorización previa, expresa y por escrito
+del Titular, salvo en la medida ya permitida por el apartado 2 o por la
+legislación aplicable.
+
+7. COMPONENTES DE TERCEROS Y LÍMITES LEGALES
 
 Estas condiciones abarcan únicamente los derechos que el Titular puede conceder
 sobre MSBX. Las dependencias y los componentes de terceros conservan sus propias
@@ -82,9 +391,10 @@ derechos concedidos directamente por sus titulares.
 
 Nada de lo aquí dispuesto pretende excluir derechos, excepciones o limitaciones
 que la legislación aplicable reconozca y que no puedan restringirse válidamente
-mediante acuerdo.
+mediante acuerdo. Tampoco se exige autorización para actos que, conforme a la
+legislación aplicable, no requieran el consentimiento del Titular.
 
-7. AUSENCIA DE GARANTÍAS
+8. AUSENCIA DE GARANTÍAS
 
 Salvo acuerdo escrito en contrario y en la medida permitida por la legislación
 aplicable, el Software se proporciona «tal cual», sin garantías de funcionamiento,
@@ -92,10 +402,19 @@ idoneidad, disponibilidad, mantenimiento o ausencia de errores. En esa misma
 medida, sus titulares no asumen responsabilidad por los daños derivados de su
 uso. Esta cláusula no limita responsabilidades legalmente irrenunciables.
 
-8. PREVALENCIA DE AUTORIZACIONES ESPECÍFICAS
+9. PREVALENCIA DE AUTORIZACIONES ESPECÍFICAS Y RESERVA DE DERECHOS
 
 Una autorización o contrato específico otorgado por escrito por el Titular
 prevalece sobre estas condiciones únicamente en los puntos que modifique
-expresamente. Los derechos no concedidos quedan reservados. El silencio, el
-acceso técnico al repositorio o una autorización para un fin distinto no
-constituyen permiso adicional.
+expresamente, sin restringir los permisos ya concedidos en virtud de los
+términos de GitHub ni los derechos legalmente irrenunciables.
+
+Los derechos no concedidos quedan reservados. El silencio, el acceso técnico
+al repositorio o una autorización para un fin distinto no constituyen permiso
+adicional.
+
+El cambio de visibilidad del repositorio o la retirada del Software no revoca
+los permisos concedidos por estas condiciones respecto de copias ya recibidas
+lícitamente, siempre que se cumplan estas condiciones, ni los permisos que
+deban subsistir en virtud de los términos de GitHub, de la legislación
+aplicable o de una autorización específica vigente.
