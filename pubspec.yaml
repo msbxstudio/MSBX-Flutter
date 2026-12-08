@@ -19,7 +19,7 @@ publish_to: "none"
 # - MAJOR: Introduces incompatible API changes.
 # - MINOR: Adds backward-compatible functionality.
 # - PATCH: Includes backward-compatible bug fixes.
-version: 0.1.0
+version: 1.0.0
 
 # URL of the package's official website or project homepage.
 # Typically points to the project's documentation or source repository.
@@ -34,11 +34,11 @@ homepage:
 environment:
   # Minimum supported Dart SDK version: 3.14.0.
   # Allows compatible versions >=3.14.0 and <4.0.0.
-  sdk: ^3.14.0
+  sdk: ^3.14.2
 
   # Minimum supported Flutter SDK version: 3.50.1.
   # Allows Flutter 3.50.1 and newer versions.
-  flutter: ">=3.50.1"
+  flutter: ">=3.50.2"
 
 # =============================================================================
 # Runtime Dependencies
